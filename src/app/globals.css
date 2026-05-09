@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0a; /* Deep charcoal/almost black */
+  --color-foreground: #f0f0f0; /* Off-white for high contrast */
+  
+  --color-primary: #d4af37; /* Metallic Gold */
+  --color-primary-foreground: #0a0a0a;
+
+  --color-card: #141414; /* Slightly lighter charcoal */
+  --color-card-foreground: #f0f0f0;
+
+  --color-muted: #262626; /* Dark grey */
+  --color-muted-foreground: #a3a3a3; /* Light grey */
+
+  --color-accent: #b8860b; /* Dark Goldenrod */
+  --color-accent-foreground: #ffffff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-muted, currentColor);
+  }
+}
+
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+}
+
+body {
+  background-color: var(--background);
+  /* Elite gradient background */
+  background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.05), transparent 40%),
+                    radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.03), transparent 40%);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Custom selection */
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
